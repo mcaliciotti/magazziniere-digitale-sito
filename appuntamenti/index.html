@@ -1,1 +1,158 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prenota un appuntamento — Magazziniere Digitale</title>
+<meta name="description" content="Prenota 30 minuti con Magazziniere Digitale: una demo gratuita oppure, se sei già cliente, assistenza o briefing. Scegli un orario libero, senza registrarti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* Stili solo di questa pagina: style.css del sito resta invariato */
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0; }
+  header .back { font-size: 15px; font-weight: 600; text-decoration: none; color: var(--navy); }
+  header .back:hover { text-decoration: underline; }
+  .hero.hero-compact { padding: 64px 24px 56px; }
+  .hero .meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin: 0 auto 28px; padding: 0; list-style: none; color: var(--white); font-weight: 600; font-size: 15px; }
+  .hero .meta li::before { content: "•"; color: var(--accent); margin-right: 8px; }
+  #prenota { scroll-margin-top: 72px; }
+  .motivi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .motivo { background: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--navy); border-radius: 8px; padding: 24px; }
+  .motivo-per { display: block; font-size: 13px; font-weight: 700; color: var(--accent-hover); margin-bottom: 4px; }
+  .motivo h3 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
+  .motivo p { margin: 0; color: var(--gray); font-size: 15px; }
+  .nota-motivi { text-align: center; color: var(--gray); font-size: 15px; max-width: 640px; margin: 24px auto 0; }
+  #prenota { background: var(--white); border-top: 1px solid var(--border); }
+  .section-lead { text-align: center; color: var(--gray); max-width: 620px; margin: -24px auto 32px; }
+  .booking-box { background: var(--paper); border: 1px solid var(--border); border-top: 4px solid var(--navy); border-radius: 8px; padding: 24px; min-height: 320px; }
+  .booking-box iframe { width: 100%; height: 760px; border: 0; display: block; background: var(--white); border-radius: 6px; }
+  .fallback { margin: 20px auto 0; max-width: 620px; text-align: center; color: var(--gray); font-size: 15px; }
+  .fallback.alert { background: #FFF7ED; border: 1px solid #FDBA74; border-radius: 8px; padding: 16px; color: #1E232A; }
+  .fallback a { font-weight: 700; }
+  @media (max-width: 800px) { .motivi { grid-template-columns: 1fr; gap: 12px; } .motivo { padding: 18px; } }
+  @media (max-width: 700px) {
+    .hero.hero-compact { padding: 44px 20px 40px; }
+    .booking-box { padding: 16px; }
+    .booking-box iframe { height: 900px; }
+    .btn { width: 100%; max-width: 360px; }
+  }
+</style>
+</head>
+<body>
 
+<header>
+  <div class="wrap">
+    <a href="/" aria-label="Torna alla home"><img class="logo" src="../logo.png" alt="Magazziniere Digitale"></a>
+    <a class="back" href="/">← Home</a>
+  </div>
+</header>
+
+<div class="hero hero-compact">
+  <h1>Prenota un appuntamento</h1>
+  <p>Scegli tu giorno e orario tra quelli liberi. Non serve registrarsi.</p>
+  <ul class="meta">
+    <li>30 minuti</li>
+    <li>Videochiamata o telefono</li>
+    <li>Conferma subito via email</li>
+  </ul>
+  <a href="#prenota" class="btn">Prenota un appuntamento</a>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title">Per cosa puoi prenotare</h2>
+    <div class="motivi">
+      <div class="motivo">
+        <span class="motivo-per">Non sei ancora cliente</span>
+        <h3>Demo</h3>
+        <p>Ti mostro come portiamo online il magazzino di un negozio di ricambi. Gratuita, senza impegno.</p>
+      </div>
+      <div class="motivo">
+        <span class="motivo-per">Sei già cliente</span>
+        <h3>Assistenza</h3>
+        <p>Un annuncio che non va, un ordine bloccato, una giacenza che non torna: lo sistemiamo insieme.</p>
+      </div>
+      <div class="motivo">
+        <span class="motivo-per">Sei già cliente</span>
+        <h3>Briefing</h3>
+        <p>Il punto su vendite e obiettivi: cosa ha girato, cosa è rimasto fermo, cosa cambiamo.</p>
+      </div>
+    </div>
+    <p class="nota-motivi">Nel modulo di prenotazione indichi il motivo. Per un briefing più lungo o in negozio scrivimi: lo fissiamo insieme.</p>
+  </div>
+</section>
+
+<section id="prenota">
+  <div class="wrap">
+    <h2 class="section-title">Scegli giorno e orario</h2>
+    <p class="section-lead">Gli orari sono in ora italiana. Dopo la prenotazione ricevi un'email di conferma con il link per annullare l'appuntamento.</p>
+
+    <!--
+      CONFIGURAZIONE (unico punto da modificare in produzione):
+      embedUrl = indirizzo "src" dell'iframe copiato da Google Calendar
+                 (Opzioni di condivisione > Incorpora nel sito > Pagina di prenotazione in linea)
+      La prenotazione avviene solo dentro questa pagina: nessun link diretto a Google.
+      Se il calendario non si carica, il cliente vede il contatto email.
+      Se embedUrl è vuoto: in locale parte la DEMO con dati fittizi (demo-mock.js), online compare solo il contatto email.
+    -->
+    <script id="config-appuntamenti" type="application/json">
+    { "embedUrl": "https://calendar.google.com/calendar/appointments/schedules/AcZssZ09aQcVz3NjuQvY5Aa1gLlxciaWCYGqUnfs0kI84kewMvMH9-I5B7OLfzhmpeRtGcPPWNknYmjb?gv=true" }
+    </script>
+    <div id="booking" class="booking-box">
+      <noscript>
+        <p>Per vedere gli orari serve JavaScript. Scrivimi a info@magazzinieredigitale.it.</p>
+      </noscript>
+    </div>
+
+    <p id="fallback" class="fallback">
+      Il calendario non si carica? Scrivimi a
+      <a href="mailto:info@magazzinieredigitale.it?subject=Richiesta%20appuntamento">info@magazzinieredigitale.it</a>
+      con due o tre orari che ti vanno bene: ti rispondo io per confermare.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <img class="logo-neg" src="../logo-neg.png" alt="Magazziniere Digitale" style="height:42px;margin:0 auto 12px;">
+  <p>magazzinieredigitale.it</p>
+  <p>Marco Caliciotti — <a href="mailto:info@magazzinieredigitale.it" style="color:var(--paper);">info@magazzinieredigitale.it</a> · <a href="/privacy.html">Privacy</a></p>
+</footer>
+
+<script>
+(function () {
+  var cfg = JSON.parse(document.getElementById('config-appuntamenti').textContent);
+  var box = document.getElementById('booking');
+  var fallback = document.getElementById('fallback');
+
+  function showFallback() { fallback.classList.add('alert'); }
+
+  if (!cfg.embedUrl) {
+    // Nessun calendario collegato. Online: solo il contatto email. In locale: demo con dati fittizi.
+    if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      box.innerHTML = '<p style="text-align:center;color:var(--gray);padding:40px 0">Il calendario online arriva a breve.</p>';
+      showFallback();
+      return;
+    }
+    var sc = document.createElement('script');
+    sc.src = 'demo-mock.js';
+    sc.onerror = showFallback;
+    document.body.appendChild(sc);
+    return;
+  }
+
+  var loaded = false;
+  var frame = document.createElement('iframe');
+  frame.title = 'Calendario prenotazioni Magazziniere Digitale';
+  frame.onload = function () { loaded = true; };
+  frame.onerror = showFallback;
+  frame.src = cfg.embedUrl;
+  box.appendChild(frame);
+  // Se l'integrazione non risponde (blocco cookie/estensioni, rete lenta) il contatto email viene evidenziato
+  setTimeout(function () { if (!loaded) { showFallback(); } }, 10000);
+})();
+</script>
+
+</body>
+</html>
